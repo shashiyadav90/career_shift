@@ -5,6 +5,9 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import "./premium.css";
 
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
 const imageFiles = import.meta.glob("./images/*", {
   eager: true,
 
@@ -190,30 +193,48 @@ const journey = [
 ];
 
 function ContactForm({ compact = false }) {
+  const [result, setResult] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setIsSubmitting(true);
+    setResult("");
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
+
+      setResult(
+        data.success
+          ? "Thank you — your enquiry has been submitted."
+          : data.message || "Something went wrong. Please try again.",
+      );
+
+      if (data.success) form.reset();
+    } catch {
+      setResult("Unable to submit right now. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <form
       className={`contact-form ${compact ? "compact" : ""}`}
-      action="https://formsubmit.co/connect@careershifts.in"
+      onSubmit={onSubmit}
       method="POST"
     >
+      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
       <input
         type="hidden"
-        name="_subject"
+        name="subject"
         value="New enquiry — Career Shifts Consulting"
-      />
-
-      <input type="hidden" name="_template" value="table" />
-
-      <input type="hidden" name="_captcha" value="true" />
-
-      <input
-        type="hidden"
-        name="_next"
-        value={
-          typeof window !== "undefined"
-            ? `${window.location.origin}${window.location.pathname}?submitted=true#contact`
-            : ""
-        }
       />
 
       <div className="form-grid">
@@ -258,9 +279,15 @@ function ContactForm({ compact = false }) {
         Shifts Consulting about this enquiry.
       </label>
 
-      <button className="button button-red" type="submit">
+      <button className="button button-red" type="submit" disabled={isSubmitting}>
         Send enquiry <span>🚀</span>
       </button>
+
+      {result && (
+        <p className="form-note" role="status" aria-live="polite">
+          {result}
+        </p>
+      )}
 
       <p className="form-note">
         Your enquiry is confidential. We aim to respond personally within 2
@@ -701,7 +728,7 @@ function ApplicationPage({ type }) {
           <form
             className="long-application-form"
 
-            action="https://formsubmit.co/connect@careershifts.in"
+            action={WEB3FORMS_ENDPOINT}
 
             method="POST"
 
@@ -709,7 +736,12 @@ function ApplicationPage({ type }) {
           >
             <input
               type="hidden"
-              name="_subject"
+              name="access_key"
+              value={WEB3FORMS_ACCESS_KEY}
+            />
+            <input
+              type="hidden"
+              name="subject"
               value={
                 isCollaborate
                   ? "New Collaborate Expression of Interest — Career Shifts"
@@ -717,15 +749,9 @@ function ApplicationPage({ type }) {
               }
             />
 
-            <input type="hidden" name="_template" value="table" />
-
-            <input type="hidden" name="_captcha" value="true" />
-
             <input
               type="hidden"
-
-              name="_next"
-
+              name="redirect"
               value={
                 typeof window !== "undefined"
                   ? `${window.location.origin}${window.location.pathname}?submitted=true`
@@ -1326,7 +1352,7 @@ function Footer({ onContact }) {
         <div>
           <b>CONNECT</b>
           <a href="tel:+917406588111">+91 74065 88111</a>
-          <a href="mailto:connect@careershifts.in">connect@careershifts.in</a>
+          <a href="mailto:Connect@careershifts.in">Connect@careershifts.in</a>
           <a
             href="https://www.linkedin.com/company/career-shifts-consulting/home/"
             target="_blank"
@@ -2365,15 +2391,19 @@ function BookPage() {
           </div>
           <form
             className="chapter-form"
-            action="https://formsubmit.co/connect@careershifts.in"
+            action={WEB3FORMS_ENDPOINT}
             method="POST"
           >
             <input
               type="hidden"
-              name="_subject"
+              name="access_key"
+              value={WEB3FORMS_ACCESS_KEY}
+            />
+            <input
+              type="hidden"
+              name="subject"
               value="Request for Chapter 1 — The Other Half of Success"
             />
-            <input type="hidden" name="_template" value="table" />
             <input
               type="hidden"
               name="request"
