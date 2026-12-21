@@ -5,8 +5,7 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import "./premium.css";
 
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+import pb from "./pocketbase";
 
 const imageFiles = import.meta.glob("./images/*", {
   eager: true,
@@ -202,26 +201,32 @@ function ContactForm({ compact = false }) {
     setIsSubmitting(true);
     setResult("");
 
+
     try {
       const formData = new FormData(form);
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        body: formData,
-      });
-      const data = await response.json();
 
-      setResult(
-        data.success
-          ? "Thank you — your enquiry has been submitted."
-          : data.message || "Something went wrong. Please try again.",
-      );
+      const payload = {
+        name: formData.get("name"),
+        organisation: formData.get("organisation") || "",
+        email: formData.get("email"),
+        countryCode: formData.get("countryCode") || "",
+        phone: formData.get("phone") || "",
+        challenge: formData.get("challenge"),
+        status: "New",
+      };
 
-      if (data.success) form.reset();
-    } catch {
+      await pb.collection("contact_enquiries").create(payload);
+
+      setResult("Thank you — your enquiry has been submitted.");
+      form.reset();
+
+    } catch (error) {
+      console.error("Contact form error:", error);
       setResult("Unable to submit right now. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
+
   };
 
   return (
@@ -230,7 +235,6 @@ function ContactForm({ compact = false }) {
       onSubmit={onSubmit}
       method="POST"
     >
-      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
       <input
         type="hidden"
         name="subject"
@@ -651,6 +655,117 @@ function DiscoveryButton({ onClick, children = "Book a discovery call" }) {
 function ApplicationPage({ type }) {
   const isCollaborate = type === "collaborate";
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
+
+  const handleLaunchpadSubmit = async (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    setIsSubmitting(true);
+    setSubmitMessage("");
+
+    try {
+      const formData = new FormData(form);
+
+      // Remove hidden fields that are not in the PocketBase collection.
+      formData.delete("subject");
+      formData.delete("redirect");
+      formData.delete("applicationType");
+
+      // Save all selected contribution areas in the JSON field.
+      const contributionAreas = formData.getAll("contributionAreas");
+      formData.delete("contributionAreas");
+      formData.append(
+        "contributionAreas",
+        JSON.stringify(contributionAreas)
+      );
+
+      // Do not send an empty optional work sample file.
+      const workSampleInput = form.elements.namedItem("workSampleFile");
+
+      if (!workSampleInput?.files?.length) {
+        formData.delete("workSampleFile");
+      }
+
+      await pb.collection("launchpad_applications").create(formData);
+
+      setSubmitMessage(
+        "Thank you! Your Launchpad application has been submitted successfully."
+      );
+
+      form.reset();
+    } catch (error) {
+      console.error("Launchpad submission error:", error);
+
+      setSubmitMessage(
+        error?.data
+          ? "Please check your application details and try again."
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+
+  const handleCollaborateSubmit = async (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    setIsSubmitting(true);
+    setSubmitMessage("");
+
+    try {
+      const formData = new FormData(form);
+
+      formData.delete("subject");
+      formData.delete("redirect");
+      formData.delete("applicationType");
+
+      // Convert multiple selections into JSON arrays
+      [
+        "collaborationRoles",
+        "expertiseAreas",
+        "preferredEngagements",
+      ].forEach((field) => {
+        const values = formData.getAll(field);
+        formData.delete(field);
+        formData.append(field, JSON.stringify(values));
+      });
+
+      // Remove empty optional URL fields
+      ["linkedinOrPortfolio", "website"].forEach((field) => {
+        if (
+          formData.has(field) &&
+          !String(formData.get(field) || "").trim()
+        ) {
+          formData.delete(field);
+        }
+      });
+
+      await pb
+        .collection("collaborate_applications")
+        .create(formData);
+
+      setSubmitMessage(
+        "Thank you! Your Collaborate application has been submitted successfully."
+      );
+
+      form.reset();
+    } catch (error) {
+      console.error("Collaborate submission error:", error);
+      console.error("PocketBase response:", error?.data);
+
+      setSubmitMessage(
+        "Unable to submit your application. Please check your details and try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+
   return (
     <div className="application-page">
       <Header
@@ -727,18 +842,13 @@ function ApplicationPage({ type }) {
 
           <form
             className="long-application-form"
-
-            action={WEB3FORMS_ENDPOINT}
-
-            method="POST"
-
-            encType="multipart/form-data"
+            onSubmit={
+              isCollaborate
+                ? handleCollaborateSubmit
+                : handleLaunchpadSubmit
+            }
           >
-            <input
-              type="hidden"
-              name="access_key"
-              value={WEB3FORMS_ACCESS_KEY}
-            />
+
             <input
               type="hidden"
               name="subject"
@@ -772,6 +882,12 @@ function ApplicationPage({ type }) {
             <div className="application-required-note">
               Fields marked <b>*</b> are required.
             </div>
+
+            {submitMessage && (
+              <div className="application-success" role="status">
+                {submitMessage}
+              </div>
+            )}
 
             <FormSection
               eyebrow="ABOUT YOU"
@@ -1198,9 +1314,14 @@ function ApplicationPage({ type }) {
               <button
                 className="button button-red application-submit"
                 type="submit"
+                disabled={isSubmitting}
               >
-                {isCollaborate ? "Submit Interest" : "Submit Application"}{" "}
-                <span>🚀</span>
+                {isSubmitting
+                  ? "Submitting..."
+                  : isCollaborate
+                    ? "Submit Interest"
+                    : "Submit Application"}{" "}
+                {!isSubmitting && <span>🚀</span>}
               </button>
 
               <p>
@@ -2391,14 +2512,29 @@ function BookPage() {
           </div>
           <form
             className="chapter-form"
-            action={WEB3FORMS_ENDPOINT}
-            method="POST"
+            onSubmit={async (event) => {
+              event.preventDefault();
+
+              const form = event.currentTarget;
+              const formData = new FormData(form);
+
+              try {
+                await pb.collection("chapter_requests").create({
+                  name: formData.get("name"),
+                  email: formData.get("email"),
+                  chapterConsent: formData.get("chapterConsent"),
+                  updatesConsent: formData.get("updatesConsent") || "",
+                });
+
+                alert("Thank you! Your Chapter 1 request has been submitted.");
+                form.reset();
+              } catch (error) {
+                console.error("Chapter request error:", error);
+                alert("Unable to submit. Please try again.");
+              }
+            }}
           >
-            <input
-              type="hidden"
-              name="access_key"
-              value={WEB3FORMS_ACCESS_KEY}
-            />
+
             <input
               type="hidden"
               name="subject"
