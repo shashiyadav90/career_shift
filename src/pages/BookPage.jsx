@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import bookCover from "../images/book-cover.jpg (1).jpeg";
 
 const chapters = [
   {
@@ -135,43 +136,11 @@ export default function BookPage() {
         <div className="flex justify-center">
           <div className="relative w-full max-w-sm">
             <div className="absolute -inset-5 rounded-full bg-[#df245c]/10 blur-3xl" />
-
-            <div className="relative mx-auto flex aspect-[3/4] w-[80%] flex-col justify-between rounded-r-xl border-l-[10px] border-[#bf1749] bg-[#071b49] p-8 text-white shadow-2xl sm:p-10">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/60">
-                  Gopal A. Iyer
-                </p>
-
-                <div className="mt-12">
-                  <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">
-                    The Other Half of Success
-                  </h2>
-
-                  <div className="mt-5 h-1 w-16 bg-[#df245c]" />
-
-                  <p className="mt-5 text-sm italic leading-7 text-white/70">
-                    A journey from external wins to inner alignment.
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/60">
-                  The Shift Lens
-                </p>
-                <p className="mt-3 text-sm leading-7 text-white/80">
-                  Shed the Script.
-                  <br />
-                  Hold the Pause.
-                  <br />
-                  Investigate the Work.
-                  <br />
-                  Frame the Possibility.
-                  <br />
-                  Take the First Step.
-                </p>
-              </div>
-            </div>
+            <img
+              src={bookCover}
+              alt="The Other Half of Success book cover by Gopal A. Iyer"
+              className="relative mx-auto block w-[92%] rounded-r-xl shadow-2xl"
+            />
           </div>
         </div>
       </section>
