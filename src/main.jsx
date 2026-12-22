@@ -1820,6 +1820,7 @@ export default function App() {
           </div>
         </section>
 
+        {/*
         <section className="section-pad network-section" id="team">
           <div className="wrap">
             <Title
@@ -1925,6 +1926,7 @@ export default function App() {
             ))}
           </div>
         </section>
+        
 
         <section className="section-pad podcast-section" id="podcast">
           <div className="wrap podcast-layout">
@@ -1972,6 +1974,7 @@ export default function App() {
             <span>▶</span>
           </a>
         </section>
+        */}
 
         <section className="section-pad perspective-section" id="case-stories">
           <div className="wrap">

@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import podcastImage from "../images/meeting.jpeg";
 
 const episodes = [
   {
@@ -67,58 +68,96 @@ export default function PodcastPage() {
 
   return (
     <main className="bg-[#f7f8fa] text-[#071b49]">
-      {/* Hero */}
-      <section className="relative overflow-hidden px-5 py-24 sm:py-32">
-        <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[#df245c]/5 blur-3xl" />
+      
+{/* Hero */}
+<section className="overflow-hidden bg-[#102653] px-5 py-20 text-white sm:py-24 lg:py-28">
+  <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.2fr_0.9fr]">
+    <div>
+      <span className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-pink-300">
+        <span className="h-2 w-2 rounded-full bg-[#df245c]" />
+        Career Shifts Podcast
+      </span>
 
-        <div className="relative mx-auto max-w-7xl">
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#df245c]">
-            The podcast
-          </span>
+      <h1 className="mt-8 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+        Conversations that
+        <br />
+        <em className="font-serif font-semibold italic">move thinking.</em>
+      </h1>
 
-          <h1 className="mt-5 max-w-4xl text-5xl font-extrabold leading-tight sm:text-7xl">
-            Conversations that{" "}
-            <span className="font-serif italic font-normal text-[#df245c]">
-              move thinking.
-            </span>
-          </h1>
+      <p className="mt-8 max-w-2xl text-base leading-8 text-gray-300 sm:text-lg">
+        60+ episodes hosted by Gopal A. Iyer, exploring leadership, careers,
+        identity, change and the moments that shape the way we work and live.
+      </p>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-gray-600">
-            60+ episodes with leaders, policymakers and professionals on
-            careers, leadership, identity and change, hosted by Gopal A. Iyer.
-            Listen wherever you like.
-          </p>
+      <a
+        href="https://www.youtube.com/@careershifts"
+        target="_blank"
+        rel="noreferrer"
+        className="mt-7 inline-flex items-center rounded-full bg-[#df245c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#bd174b]"
+      >
+        Watch on YouTube →
+      </a>
+    </div>
 
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a
-              href="https://open.spotify.com/show/2C48U60KBCg1jX5qMmiHMQ"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-[#071b49] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#df245c]"
-            >
-              Listen on Spotify →
-            </a>
+    <div className="relative overflow-hidden rounded-3xl">
+      <img
+        src={podcastImage}
+        alt="Career Shifts podcast conversation"
+        className="h-[300px] w-full object-cover sm:h-[400px] lg:h-[425px]"
+      />
+      <div className="absolute inset-0 bg-[#c5b8d8]/40 mix-blend-screen" />
+    </div>
+  </div>
+</section>
 
-            <a
-              href="https://podcasts.apple.com/podcast/id1742479009"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-bold transition hover:border-[#df245c] hover:text-[#df245c]"
-            >
-              Listen on Apple Podcasts →
-            </a>
 
-            <a
-              href="https://www.youtube.com/@careershifts"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-bold transition hover:border-[#df245c] hover:text-[#df245c]"
-            >
-              Watch on YouTube →
-            </a>
-          </div>
-        </div>
-      </section>
+
+{/* TEDx Section */}
+<section className="bg-[#f7f8fa] px-5 py-20 sm:py-24 lg:py-28">
+  <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <div>
+      <span className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#df245c]">
+        <span className="h-2 w-2 rounded-full bg-[#df245c]" />
+        Ideas worth sharing
+      </span>
+
+      <h2 className="mt-8 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+        Gopal Iyer on <em className="font-serif text-[#668ba0]">TEDx.</em>
+      </h2>
+
+      <p className="mt-8 max-w-lg text-base leading-8 text-gray-700 sm:text-lg">
+        A perspective on leadership, change and the choices that shape our next chapter.
+      </p>
+
+      <a
+        href="https://www.youtube.com/watch?v=iqOHW2iINh0"
+        target="_blank"
+        rel="noreferrer"
+        className="mt-7 inline-flex rounded-full bg-[#df245c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#bd174b]"
+      >
+        Watch the TEDx talk →
+      </a>
+    </div>
+
+    <a
+      href="https://www.youtube.com/watch?v=iqOHW2iINh0"
+      target="_blank"
+      rel="noreferrer"
+      className="group relative block overflow-hidden rounded-3xl"
+    >
+      <img
+        src="https://img.youtube.com/vi/iqOHW2iINh0/hqdefault.jpg"
+        alt="Watch Gopal Iyer's TEDx talk"
+        className="aspect-video h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      />
+
+      <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#df0050] text-3xl text-white shadow-lg transition group-hover:scale-110">
+        ▶
+      </span>
+    </a>
+  </div>
+</section>
+
 
       {/* Seasons */}
       <section className="bg-white px-5 py-20">
@@ -398,7 +437,7 @@ export default function PodcastPage() {
 
             <a
               href="/book"
-              className="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-[#071b49] transition hover:bg-pink-100"
+              className="mt-7 inline-flex rounded-full !bg-white px-6 py-3 text-sm font-bold !text-[#071b49] transition hover:!bg-pink-100 hover:!text-[#071b49]"
             >
               Discover the book →
             </a>

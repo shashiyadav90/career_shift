@@ -110,7 +110,7 @@ export default function BookPage() {
 
             <a
               href="#chapter-request"
-              className="rounded-full border border-[#071b49] px-8 py-4 text-sm font-bold text-[#071b49] transition hover:bg-[#071b49] hover:text-white"
+              className="rounded-full bg-[#df245c] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#bf1749]"
             >
               Read Chapter 1 Free
             </a>

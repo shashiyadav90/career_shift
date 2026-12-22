@@ -65,13 +65,9 @@ export default function TeamPage() {
           {/* Gopal */}
           <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
             <div className="grid sm:grid-cols-[220px_1fr]">
-              <div className="min-h-[280px] bg-gray-100">
-                <img
-                  src={gopal}
-                  alt="Gopal A. Iyer"
-                  className="h-full min-h-[280px] w-full object-cover object-top"
-                />
-              </div>
+              <div className="relative min-h-[680px] self-stretch bg-gray-100">
+  <img src={gopal} alt="Gopal A. Iyer" className="absolute inset-0 h-full w-full object-cover object-top" />
+</div>
 
               <div className="p-7 sm:p-8">
                 <span className="text-sm font-bold tracking-widest text-[#df245c]">
@@ -111,38 +107,22 @@ export default function TeamPage() {
             </div>
           </article>
 
-          {/* Sreelekha */}
-          <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-            <div className="grid sm:grid-cols-[220px_1fr]">
-              <div className="min-h-[280px] bg-gray-100">
-                <img
-                  src={sreelekha}
-                  alt="Sreelekha Namboodiri"
-                  className="h-full min-h-[280px] w-full object-cover object-top"
-                />
-              </div>
+          
+{/* Sreelekha */}
+<article className="h-full overflow-hidden rounded-2xl border border-gray-200 bg-white">
+  <div className="grid h-full sm:grid-cols-[275px_1fr]">
+    <div className="relative h-[450px] bg-gray-100 sm:h-full sm:min-h-[680px]">
+      <img src={sreelekha} alt="Sreelekha Namboodiri" className="absolute inset-0 h-full w-full object-cover object-top" />
+    </div>
+    <div className="p-7 sm:p-10">
+      <span className="text-sm font-bold tracking-widest text-[#df245c]">SN</span>
+      <h3 className="mt-3 text-2xl font-bold">Sreelekha Namboodiri</h3>
+      <p className="mt-4 text-sm font-semibold text-gray-500">Director of Operations, Career Shifts Consulting</p>
+      <p className="mt-6 text-sm leading-8 text-gray-600">Runs operations at Career Shifts, from the first enquiry through scheduling and delivery, so every client conversation gets a personal and timely reply.</p>
+    </div>
+  </div>
+</article>
 
-              <div className="p-7 sm:p-8">
-                <span className="text-sm font-bold tracking-widest text-[#df245c]">
-                  SN
-                </span>
-
-                <h3 className="mt-3 text-2xl font-bold">
-                  Sreelekha Namboodiri
-                </h3>
-
-                <p className="mt-2 text-sm font-semibold text-gray-500">
-                  Director of Operations, Career Shifts Consulting
-                </p>
-
-                <p className="mt-5 text-sm leading-8 text-gray-600">
-                  Runs operations at Career Shifts, from the first enquiry
-                  through scheduling and delivery, so every client
-                  conversation gets a personal and timely reply.
-                </p>
-              </div>
-            </div>
-          </article>
         </div>
       </section>
 
