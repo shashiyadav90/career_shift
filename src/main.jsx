@@ -1,7 +1,22 @@
 import React, { useEffect, useState } from "react";
 
 import { createRoot } from "react-dom/client";
-
+import PrivacyPage from "./pages/PrivacyPage";
+import TermsPage from "./pages/TermsPage";
+import RefundCancellationPage from "./pages/RefundCancellationPage";
+import ServiceDeliveryPage from "./pages/ServiceDeliveryPage";
+import CookiesPage from "./pages/CookiesPage";
+import DisclaimerPage from "./pages/DisclaimerPage";
+import ContactPage from "./pages/ContactPage";
+import ThankYouPage from "./pages/ThankYouPage";
+import CaseStoriesPage from "./pages/CaseStoriesPage";
+import AdvisoryBoardPage from "./pages/AdvisoryBoardPage";
+import SchedulePage from "./pages/SchedulePage";
+import NotFoundPage from "./pages/NotFoundPage";
+import BookLandingPage from "./pages/BookPage";
+import CareerTransitionsPage from "./pages/CareerTransitionsPage";
+import TeamPage from "./pages/TeamPage";
+import PodcastLandingPage from "./pages/PodcastPage";
 import "./styles.css";
 import "./premium.css";
 
@@ -160,11 +175,7 @@ const problems = [
 ];
 
 const journey = [
-  [
-    "SEE",
-    "Make the invisible visible.",
-    "Surface the patterns that shape how the system actually operates.",
-  ],
+  ["SEE", "Make the invisible visible.", "Surface the patterns that shape how the system actually operates."],
 
   [
     "SENSE",
@@ -172,23 +183,11 @@ const journey = [
     "Understand interdependencies, tensions and identify the real leverage points.",
   ],
 
-  [
-    "SHAPE",
-    "Choose what matters.",
-    "Generate options and align around consequential choices — not comfortable ones.",
-  ],
+  ["SHAPE", "Choose what matters.", "Generate options and align around consequential choices — not comfortable ones."],
 
-  [
-    "SHIFT",
-    "Turn insight into action.",
-    "Translate shared intent into new conversations, decisions and behaviours.",
-  ],
+  ["SHIFT", "Turn insight into action.", "Translate shared intent into new conversations, decisions and behaviours."],
 
-  [
-    "SUSTAIN",
-    "Make change hold.",
-    "Build the capability and rhythm for the system to move without us.",
-  ],
+  ["SUSTAIN", "Make change hold.", "Build the capability and rhythm for the system to move without us."],
 ];
 
 function ContactForm({ compact = false }) {
@@ -200,7 +199,6 @@ function ContactForm({ compact = false }) {
     const form = event.currentTarget;
     setIsSubmitting(true);
     setResult("");
-
 
     try {
       const formData = new FormData(form);
@@ -219,27 +217,17 @@ function ContactForm({ compact = false }) {
 
       setResult("Thank you — your enquiry has been submitted.");
       form.reset();
-
     } catch (error) {
       console.error("Contact form error:", error);
       setResult("Unable to submit right now. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
-
   };
 
   return (
-    <form
-      className={`contact-form ${compact ? "compact" : ""}`}
-      onSubmit={onSubmit}
-      method="POST"
-    >
-      <input
-        type="hidden"
-        name="subject"
-        value="New enquiry — Career Shifts Consulting"
-      />
+    <form className={`contact-form ${compact ? "compact" : ""}`} onSubmit={onSubmit} method="POST">
+      <input type="hidden" name="subject" value="New enquiry — Career Shifts Consulting" />
 
       <div className="form-grid">
         <label>
@@ -254,12 +242,7 @@ function ContactForm({ compact = false }) {
 
         <label>
           Email address *
-          <input
-            name="email"
-            type="email"
-            placeholder="you@company.com"
-            required
-          />
+          <input name="email" type="email" placeholder="you@company.com" required />
         </label>
 
         <label>
@@ -269,22 +252,16 @@ function ContactForm({ compact = false }) {
 
         <label className="full">
           What are you working on? *
-          <textarea
-            name="challenge"
-            rows="4"
-            placeholder="Describe the situation in your own words..."
-            required
-          />
+          <textarea name="challenge" rows="4" placeholder="Describe the situation in your own words..." required />
         </label>
       </div>
 
       <label className="consent">
-        <input type="checkbox" required /> I agree to be contacted by Career
-        Shifts Consulting about this enquiry.
+        <input type="checkbox" required /> I agree to be contacted by Career Shifts Consulting about this enquiry.
       </label>
 
       <button className="button button-red" type="submit" disabled={isSubmitting}>
-        Send enquiry <span>🚀</span>
+        Send enquiry <span></span>
       </button>
 
       {result && (
@@ -293,10 +270,7 @@ function ContactForm({ compact = false }) {
         </p>
       )}
 
-      <p className="form-note">
-        Your enquiry is confidential. We aim to respond personally within 2
-        business days.
-      </p>
+      <p className="form-note">Your enquiry is confidential. We aim to respond personally within 2 business days.</p>
     </form>
   );
 }
@@ -328,13 +302,7 @@ const LAUNCHPAD_AREAS = [
   "Business, Client Work & New Ideas",
 ];
 
-function FormField({
-  label,
-  required = false,
-  hint,
-  children,
-  className = "",
-}) {
+function FormField({ label, required = false, hint, children, className = "" }) {
   return (
     <div className={`application-field ${className}`}>
       <span>
@@ -365,26 +333,13 @@ function FormSection({ eyebrow, title, description, children }) {
   );
 }
 
-function WordCountField({
-  name,
-  label,
-  required = false,
-  hint,
-  minWords = 0,
-  maxWords = 1000,
-  rows = 5,
-}) {
+function WordCountField({ name, label, required = false, hint, minWords = 0, maxWords = 1000, rows = 5 }) {
   const [value, setValue] = useState("");
 
   const count = value.trim() ? value.trim().split(/\s+/).length : 0;
 
   return (
-    <FormField
-      label={label}
-      required={required}
-      hint={hint}
-      className="field-full"
-    >
+    <FormField label={label} required={required} hint={hint} className="field-full">
       <textarea
         name={name}
 
@@ -401,22 +356,14 @@ function WordCountField({
         placeholder="Write your response here..."
       />
 
-      <small
-        className={count > maxWords ? "word-count over-limit" : "word-count"}
-      >
+      <small className={count > maxWords ? "word-count over-limit" : "word-count"}>
         {count} words{minWords ? ` · aim for ${minWords}–${maxWords}` : ""}
       </small>
     </FormField>
   );
 }
 
-function ChoiceGroup({
-  name,
-  options,
-  max = 4,
-  required = false,
-  firstChoice = false,
-}) {
+function ChoiceGroup({ name, options, max = 4, required = false, firstChoice = false }) {
   const [selected, setSelected] = useState([]);
 
   const [first, setFirst] = useState("");
@@ -439,10 +386,7 @@ function ChoiceGroup({
     <div className="choice-group">
       <div className="choice-grid">
         {options.map((option) => (
-          <div
-            className={`choice-card ${selected.includes(option) ? "selected" : ""}`}
-            key={option}
-          >
+          <div className={`choice-card ${selected.includes(option) ? "selected" : ""}`} key={option}>
             <label>
               <input
                 type="checkbox"
@@ -455,9 +399,7 @@ function ChoiceGroup({
 
                 onChange={() => toggle(option)}
 
-                required={
-                  required && selected.length === 0 && option === options[0]
-                }
+                required={required && selected.length === 0 && option === options[0]}
               />
 
               <span>{option}</span>
@@ -515,12 +457,7 @@ function UploadField({ name, label, required = false, optional = false }) {
   };
 
   return (
-    <FormField
-      label={label}
-      required={required}
-      hint="PDF or Word, up to 5 MB."
-      className="field-full"
-    >
+    <FormField label={label} required={required} hint="PDF or Word, up to 5 MB." className="field-full">
       <input
         className="file-input"
 
@@ -535,9 +472,7 @@ function UploadField({ name, label, required = false, optional = false }) {
         onChange={handleFile}
       />
 
-      {fileName && (
-        <small className="file-selected">Selected: {fileName}</small>
-      )}
+      {fileName && <small className="file-selected">Selected: {fileName}</small>}
 
       {optional && <small>Optional</small>}
 
@@ -564,19 +499,14 @@ function CountryPhoneField({ name = "phone", required = false }) {
 
   return (
     <div className="country-phone">
-      <select
-        aria-label="Country calling code"
-        value={country}
-        onChange={(e) => setCountry(e.target.value)}
-      >
+      <select aria-label="Country calling code" value={country} onChange={(e) => setCountry(e.target.value)}>
         {[
           ["India", "+91"],
-          ["United States", "+1"],
+          ["US/Canada", "+1"],
           ["United Kingdom", "+44"],
           ["Singapore", "+65"],
           ["United Arab Emirates", "+971"],
           ["Australia", "+61"],
-          ["Canada", "+1"],
           ["Germany", "+49"],
           ["France", "+33"],
           ["Other", ""],
@@ -589,13 +519,7 @@ function CountryPhoneField({ name = "phone", required = false }) {
 
       <input type="hidden" name="countryCode" value={country} />
 
-      <input
-        name={name}
-        type="tel"
-        autoComplete="tel-national"
-        placeholder="Phone number"
-        required={required}
-      />
+      <input name={name} type="tel" autoComplete="tel-national" placeholder="Phone number" required={required} />
     </div>
   );
 }
@@ -604,11 +528,7 @@ function IndustryField() {
   const [industry, setIndustry] = useState("");
   return (
     <>
-      <select
-        name="industry"
-        value={industry}
-        onChange={(e) => setIndustry(e.target.value)}
-      >
+      <select name="industry" value={industry} onChange={(e) => setIndustry(e.target.value)}>
         <option value="">Select an industry</option>
         {[
           "IT / Technology",
@@ -630,24 +550,15 @@ function IndustryField() {
           <option key={x}>{x}</option>
         ))}
       </select>
-      {industry === "Other" && (
-        <input
-          name="industryOther"
-          placeholder="Please specify your industry"
-        />
-      )}
+      {industry === "Other" && <input name="industryOther" placeholder="Please specify your industry" />}
     </>
   );
 }
 
-function DiscoveryButton({ onClick, children = "Book a discovery call" }) {
+function DiscoveryButton({ onClick, children = "Start a conversation" }) {
   return (
-    <button
-      className="button button-red discovery-button"
-      type="button"
-      onClick={onClick}
-    >
-      {children} <span>🚀</span>
+    <button className="button button-red discovery-button" type="button" onClick={onClick}>
+      {children} <span></span>
     </button>
   );
 }
@@ -676,10 +587,7 @@ function ApplicationPage({ type }) {
       // Save all selected contribution areas in the JSON field.
       const contributionAreas = formData.getAll("contributionAreas");
       formData.delete("contributionAreas");
-      formData.append(
-        "contributionAreas",
-        JSON.stringify(contributionAreas)
-      );
+      formData.append("contributionAreas", JSON.stringify(contributionAreas));
 
       // Do not send an empty optional work sample file.
       const workSampleInput = form.elements.namedItem("workSampleFile");
@@ -690,9 +598,7 @@ function ApplicationPage({ type }) {
 
       await pb.collection("launchpad_applications").create(formData);
 
-      setSubmitMessage(
-        "Thank you! Your Launchpad application has been submitted successfully."
-      );
+      setSubmitMessage("Thank you! Your Launchpad application has been submitted successfully.");
 
       form.reset();
     } catch (error) {
@@ -701,13 +607,12 @@ function ApplicationPage({ type }) {
       setSubmitMessage(
         error?.data
           ? "Please check your application details and try again."
-          : "Something went wrong. Please try again."
+          : "Something went wrong. Please try again.",
       );
     } finally {
       setIsSubmitting(false);
     }
   };
-
 
   const handleCollaborateSubmit = async (event) => {
     event.preventDefault();
@@ -724,11 +629,7 @@ function ApplicationPage({ type }) {
       formData.delete("applicationType");
 
       // Convert multiple selections into JSON arrays
-      [
-        "collaborationRoles",
-        "expertiseAreas",
-        "preferredEngagements",
-      ].forEach((field) => {
+      ["collaborationRoles", "expertiseAreas", "preferredEngagements"].forEach((field) => {
         const values = formData.getAll(field);
         formData.delete(field);
         formData.append(field, JSON.stringify(values));
@@ -736,45 +637,39 @@ function ApplicationPage({ type }) {
 
       // Remove empty optional URL fields
       ["linkedinOrPortfolio", "website"].forEach((field) => {
-        if (
-          formData.has(field) &&
-          !String(formData.get(field) || "").trim()
-        ) {
+        if (formData.has(field) && !String(formData.get(field) || "").trim()) {
           formData.delete(field);
         }
       });
 
-      await pb
-        .collection("collaborate_applications")
-        .create(formData);
+      await pb.collection("collaborate_applications").create(formData);
 
-      setSubmitMessage(
-        "Thank you! Your Collaborate application has been submitted successfully."
-      );
+      setSubmitMessage("Thank you! Your Collaborate application has been submitted successfully.");
 
       form.reset();
     } catch (error) {
       console.error("Collaborate submission error:", error);
       console.error("PocketBase response:", error?.data);
 
-      setSubmitMessage(
-        "Unable to submit your application. Please check your details and try again."
-      );
+      setSubmitMessage("Unable to submit your application. Please check your details and try again.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-
   return (
     <div className="application-page">
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
+
       <Header
         onContact={() => {
-          window.location.href = "/#contact";
+          window.location.href = "/contact";
         }}
       />
 
-      <main>
+      <main id="main">
         <section className="application-hero">
           <div className="application-hero-inner">
             <span className="eyebrow light">
@@ -810,9 +705,8 @@ function ApplicationPage({ type }) {
                 <b>GOOD TO KNOW</b>
 
                 <p>
-                  Joining the network is not an exclusivity arrangement. You
-                  stay independent. Scope and commercial terms are agreed in
-                  writing for each engagement, before any work begins.
+                  Joining the network is not an exclusivity arrangement. You stay independent. Scope and commercial
+                  terms are agreed in writing for each engagement, before any work begins.
                 </p>
               </div>
             ) : (
@@ -820,11 +714,9 @@ function ApplicationPage({ type }) {
                 <b>THE OPPORTUNITY</b>
 
                 <p>
-                  12 weeks. Full-time. Bengaluru hybrid. Attractive stipend.
-                  Real projects across learning, content, podcasting, marketing
-                  and business growth. A longer-term role may be considered
-                  based on contribution, mutual fit and business needs. It is
-                  not guaranteed.
+                  12 weeks. Full-time. Bengaluru hybrid. Attractive stipend. Real projects across learning, content,
+                  podcasting, marketing and business growth. A longer-term role may be considered based on contribution,
+                  mutual fit and business needs. It is not guaranteed.
                 </p>
               </div>
             )}
@@ -832,23 +724,16 @@ function ApplicationPage({ type }) {
         </section>
 
         <div className="application-container">
-          {typeof window !== "undefined" &&
-            new URLSearchParams(window.location.search).get("submitted") ===
-            "true" && (
-              <div className="application-success" role="status">
-                Thank you. Your application has been submitted to Career Shifts.
-              </div>
-            )}
+          {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("submitted") === "true" && (
+            <div className="application-success" role="status">
+              Thank you. Your application has been submitted to Career Shifts.
+            </div>
+          )}
 
           <form
             className="long-application-form"
-            onSubmit={
-              isCollaborate
-                ? handleCollaborateSubmit
-                : handleLaunchpadSubmit
-            }
+            onSubmit={isCollaborate ? handleCollaborateSubmit : handleLaunchpadSubmit}
           >
-
             <input
               type="hidden"
               name="subject"
@@ -872,11 +757,7 @@ function ApplicationPage({ type }) {
             <input
               type="hidden"
               name="applicationType"
-              value={
-                isCollaborate
-                  ? "Collaborate Expression of Interest"
-                  : "Launchpad Application"
-              }
+              value={isCollaborate ? "Collaborate Expression of Interest" : "Launchpad Application"}
             />
 
             <div className="application-required-note">
@@ -889,21 +770,13 @@ function ApplicationPage({ type }) {
               </div>
             )}
 
-            <FormSection
-              eyebrow="ABOUT YOU"
-              title="Let’s begin with the basics."
-            >
+            <FormSection eyebrow="ABOUT YOU" title="Let’s begin with the basics.">
               <FormField label="Full Name" required>
                 <input name="fullName" autoComplete="name" required />
               </FormField>
 
               <FormField label="Email Address" required>
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                />
+                <input name="email" type="email" autoComplete="email" required />
               </FormField>
 
               <FormField label="Phone number" required>
@@ -914,18 +787,8 @@ function ApplicationPage({ type }) {
                 <input name="currentCity" required />
               </FormField>
 
-              <FormField
-                label={
-                  isCollaborate
-                    ? "LinkedIn Profile"
-                    : "LinkedIn Profile Or Portfolio URL"
-                }
-              >
-                <input
-                  name="linkedinOrPortfolio"
-                  type="url"
-                  placeholder="https://"
-                />
+              <FormField label={isCollaborate ? "LinkedIn Profile" : "LinkedIn Profile Or Portfolio URL"}>
+                <input name="linkedinOrPortfolio" type="url" placeholder="https://" />
               </FormField>
 
               {isCollaborate && (
@@ -934,11 +797,7 @@ function ApplicationPage({ type }) {
                 </FormField>
               )}
 
-              <UploadField
-                name="cv"
-                label={isCollaborate ? "Profile Or CV" : "CV / Résumé"}
-                required
-              />
+              <UploadField name="cv" label={isCollaborate ? "Profile Or CV" : "CV / Résumé"} required />
             </FormSection>
 
             {isCollaborate ? (
@@ -948,13 +807,8 @@ function ApplicationPage({ type }) {
                   title="Where do you sit in the network?"
                   description="Choose up to two."
                 >
-                  <FormField label="I Am A" required className="field-full">
-                    <ChoiceGroup
-                      name="collaborationRoles"
-                      options={COLLABORATION_ROLES}
-                      max={2}
-                      required
-                    />
+                  <FormField label="I am a" required className="field-full">
+                    <ChoiceGroup name="collaborationRoles" options={COLLABORATION_ROLES} max={2} required />
                   </FormField>
 
                   <FormField
@@ -966,13 +820,7 @@ function ApplicationPage({ type }) {
                   </FormField>
 
                   <FormField label="Years of relevant experience" required>
-                    <input
-                      name="yearsExperience"
-                      type="number"
-                      min="0"
-                      max="60"
-                      required
-                    />
+                    <input name="yearsExperience" type="number" min="0" max="60" required />
                   </FormField>
 
                   <FormField
@@ -985,22 +833,9 @@ function ApplicationPage({ type }) {
                   </FormField>
                 </FormSection>
 
-                <FormSection
-                  eyebrow="YOUR EXPERTISE"
-                  title="What are you known for?"
-                >
-                  <FormField
-                    label="Areas Of Strength"
-                    required
-                    hint="Choose up to four."
-                    className="field-full"
-                  >
-                    <ChoiceGroup
-                      name="expertiseAreas"
-                      options={EXPERTISE_AREAS}
-                      max={4}
-                      required
-                    />
+                <FormSection eyebrow="YOUR EXPERTISE" title="What are you known for?">
+                  <FormField label="Areas Of Strength" required hint="Choose up to four." className="field-full">
+                    <ChoiceGroup name="expertiseAreas" options={EXPERTISE_AREAS} max={4} required />
                   </FormField>
 
                   <FormField label="Industries you know best">
@@ -1023,22 +858,14 @@ function ApplicationPage({ type }) {
                   />
                 </FormSection>
 
-                <FormSection
-                  eyebrow="WORKING TOGETHER"
-                  title="What would good look like?"
-                >
+                <FormSection eyebrow="WORKING TOGETHER" title="What would good look like?">
                   <FormField
                     label="What kinds of engagements do you want to work on?"
                     required
                     hint="Choose up to five."
                     className="field-full"
                   >
-                    <ChoiceGroup
-                      name="preferredEngagements"
-                      options={PREFERRED_ENGAGEMENTS}
-                      max={5}
-                      required
-                    />
+                    <ChoiceGroup name="preferredEngagements" options={PREFERRED_ENGAGEMENTS} max={5} required />
                   </FormField>
 
                   <FormField label="Typical engagement length you prefer">
@@ -1053,10 +880,7 @@ function ApplicationPage({ type }) {
                     </select>
                   </FormField>
 
-                  <FormField
-                    label="Availability over the next six months"
-                    required
-                  >
+                  <FormField label="Availability over the next six months" required>
                     <select name="availability" defaultValue="" required>
                       <option value="" disabled>
                         Select an option
@@ -1082,10 +906,7 @@ function ApplicationPage({ type }) {
                     <input name="referralSource" />
                   </FormField>
 
-                  <FormField
-                    label="Anything else you would like us to know?"
-                    className="field-full"
-                  >
+                  <FormField label="Anything else you would like us to know?" className="field-full">
                     <textarea name="additionalInformation" rows="4" />
                   </FormField>
                 </FormSection>
@@ -1093,21 +914,15 @@ function ApplicationPage({ type }) {
                 <div className="application-before-submit">
                   <b>BEFORE YOU SUBMIT</b>
                   <p>
-                    Make sure every link you share can be opened. Client
-                    information you may discuss with us stays confidential, in
-                    both directions.
+                    Make sure every link you share can be opened. Client information you may discuss with us stays
+                    confidential, in both directions.
                   </p>
                 </div>
 
                 <label className="application-consent">
-                  <input
-                    type="checkbox"
-                    name="confidentialityConfirmation"
-                    value="yes"
-                    required
-                  />{" "}
-                  I confirm that my answers are my own and that I will treat all
-                  client information with complete confidentiality. <b>*</b>
+                  <input type="checkbox" name="confidentialityConfirmation" value="yes" required /> I confirm that my
+                  answers are my own and that I will treat all client information with complete confidentiality.{" "}
+                  <b>*</b>
                 </label>
               </>
             ) : (
@@ -1117,37 +932,19 @@ function ApplicationPage({ type }) {
                   title="Can we plan around you?"
                   description="Launchpad is full-time for twelve weeks. A short, honest answer helps us plan."
                 >
-                  <FormField
-                    label="Can you commit to a full-time, 12-week programme?"
-                    required
-                    className="field-full"
-                  >
+                  <FormField label="Can you commit to a full-time, 12-week programme?" required className="field-full">
                     <div className="radio-options">
                       <label>
-                        <input
-                          type="radio"
-                          name="fullTimeCommitment"
-                          value="Yes"
-                          required
-                        />{" "}
-                        Yes
+                        <input type="radio" name="fullTimeCommitment" value="Yes" required /> Yes
                       </label>
 
                       <label>
-                        <input
-                          type="radio"
-                          name="fullTimeCommitment"
-                          value="No"
-                        />{" "}
-                        No
+                        <input type="radio" name="fullTimeCommitment" value="No" /> No
                       </label>
                     </div>
                   </FormField>
 
-                  <FormField
-                    label="Any Constraint We Should Know About?"
-                    className="field-full"
-                  >
+                  <FormField label="Any constraints we should know about?" className="field-full">
                     <textarea name="constraints" rows="3" />
                   </FormField>
 
@@ -1160,11 +957,7 @@ function ApplicationPage({ type }) {
                   </FormField>
 
                   <FormField label="When could you start?">
-                    <input
-                      name="startDate"
-                      type="date"
-                      min={new Date().toISOString().split("T")[0]}
-                    />
+                    <input name="startDate" type="date" min={new Date().toISOString().split("T")[0]} />
                   </FormField>
                 </FormSection>
 
@@ -1179,13 +972,7 @@ function ApplicationPage({ type }) {
                     hint="Choose up to two areas, and mark your first choice."
                     className="field-full"
                   >
-                    <ChoiceGroup
-                      name="contributionAreas"
-                      options={LAUNCHPAD_AREAS}
-                      max={2}
-                      required
-                      firstChoice
-                    />
+                    <ChoiceGroup name="contributionAreas" options={LAUNCHPAD_AREAS} max={2} required firstChoice />
                   </FormField>
 
                   <WordCountField
@@ -1212,7 +999,7 @@ function ApplicationPage({ type }) {
                 </FormSection>
 
                 <FormSection
-                  eyebrow="VIDENCE OF OWNERSHIP"
+                  eyebrow="EVIDENCE OF OWNERSHIP"
                   title="Show us your thinking."
                   description="Strong applications use real examples. Tell us what you did personally, what changed, and what you learned. Short, honest answers are welcome."
                 >
@@ -1229,10 +1016,7 @@ function ApplicationPage({ type }) {
                   />
                 </FormSection>
 
-                <FormSection
-                  eyebrow="A PRACTICAL SITUATION"
-                  title="One busy day."
-                >
+                <FormSection eyebrow="A PRACTICAL SITUATION" title="One busy day.">
                   <WordCountField
                     name="prioritisationScenario"
                     label="You have two important tasks due today. A new urgent request arrives, and you can’t do everything at once. How would you decide what to do, and what would you communicate to the people involved?"
@@ -1251,18 +1035,10 @@ function ApplicationPage({ type }) {
                     hint="Paste a link, or write “Attached” and send the file with your application. Make sure every link can be opened."
                     className="field-full"
                   >
-                    <input
-                      name="workSampleLink"
-                      required
-                      placeholder="https:// or Attached"
-                    />
+                    <input name="workSampleLink" required placeholder="https:// or Attached" />
                   </FormField>
 
-                  <UploadField
-                    name="workSampleFile"
-                    label="Attach A Work Sample (Optional)"
-                    optional
-                  />
+                  <UploadField name="workSampleFile" label="Attach A Work Sample (Optional)" optional />
 
                   <WordCountField
                     name="workSampleReflection"
@@ -1271,20 +1047,14 @@ function ApplicationPage({ type }) {
                   />
                 </FormSection>
 
-                <FormSection
-                  eyebrow="WHAT COMES NEXT"
-                  title="Where do you want to grow?"
-                >
+                <FormSection eyebrow="WHAT COMES NEXT" title="Where do you want to grow?">
                   <WordCountField
                     name="growthArea"
                     label="What is one skill or area you most want to stretch during Launchpad?"
                     required
                   />
 
-                  <FormField
-                    label="Anything else you would like us to know?"
-                    className="field-full"
-                  >
+                  <FormField label="Anything else you would like us to know?" className="field-full">
                     <textarea name="additionalInformation" rows="4" />
                   </FormField>
                 </FormSection>
@@ -1292,36 +1062,33 @@ function ApplicationPage({ type }) {
                 <div className="application-before-submit">
                   <b>BEFORE YOU SUBMIT</b>
                   <p>
-                    Include your CV and make sure every link you share can be
-                    opened. Your answers should be your own.
+                    Include your CV and make sure every link you share can be opened. Your answers should be your own.
                   </p>
                 </div>
 
                 <label className="application-consent">
-                  <input
-                    type="checkbox"
-                    name="answersConfirmation"
-                    value="yes"
-                    required
-                  />{" "}
-                  I confirm that my answers are my own and that the links I have
-                  shared can be opened. <b>*</b>
+                  <input type="checkbox" name="answersConfirmation" value="yes" required /> I confirm that my answers
+                  are my own and that the links I have shared can be opened. <b>*</b>
                 </label>
               </>
             )}
 
+            <label className="application-consent">
+              <input type="checkbox" name="consent" value="yes" required />{" "}
+              <span>
+                I have read the{" "}
+                <a href="/privacy" target="_blank" rel="noopener noreferrer">
+                  Privacy Notice
+                </a>{" "}
+                and agree that Career Shifts may use these details to respond to me.
+                <b>*</b>
+              </span>
+            </label>
+
             <div className="application-submit-row">
-              <button
-                className="button button-red application-submit"
-                type="submit"
-                disabled={isSubmitting}
-              >
-                {isSubmitting
-                  ? "Submitting..."
-                  : isCollaborate
-                    ? "Submit Interest"
-                    : "Submit Application"}{" "}
-                {!isSubmitting && <span>🚀</span>}
+              <button className="button button-red application-submit" type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Submitting..." : isCollaborate ? "Submit Interest" : "Submit Application"}{" "}
+                {!isSubmitting && <span></span>}
               </button>
 
               <p>
@@ -1336,7 +1103,7 @@ function ApplicationPage({ type }) {
 
       <Footer
         onContact={() => {
-          window.location.href = "/#contact";
+          window.location.href = "/contact";
         }}
       />
     </div>
@@ -1349,7 +1116,7 @@ function Header({ onContact }) {
   const nav = [
     ["How We Work", "/#method"],
     ["Our Practices", "/#practices"],
-    ["Case Stories", "/#perspectives"],
+    ["Case Stories", "/case-stories"],
     ["Launchpad", "/launchpad"],
     ["Collaborate", "/collaborate"],
     ["Book", "/book"],
@@ -1367,11 +1134,7 @@ function Header({ onContact }) {
         />
       </a>
 
-      <button
-        className="mobile-toggle"
-        onClick={() => setOpen(!open)}
-        aria-label="Toggle menu"
-      >
+      <button className="mobile-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
         {open ? "×" : "☰"}
       </button>
 
@@ -1389,7 +1152,7 @@ function Header({ onContact }) {
             onContact();
           }}
         >
-          Start a conversation 🚀
+          Start a conversation
         </button>
       </nav>
     </header>
@@ -1400,6 +1163,7 @@ function Footer({ onContact }) {
   return (
     <footer className="footer">
       <div className="footer-top">
+        {/* Brand */}
         <div>
           <a className="wordmark footer-mark" href="/">
             <img
@@ -1408,94 +1172,114 @@ function Footer({ onContact }) {
               className="footer-logo"
             />
           </a>
-          <p>
-            Leadership and organisational advisory, built on rigorous diagnosis
-            — not off-the-shelf frameworks.
-          </p>
-          <small className="footer-motto">
-            FOUNDED IN INDIA. BUILT FOR THE WORLD.
-          </small>
+
+          <p>Leadership and organisational advisory, built on rigorous diagnosis — not off-the-shelf frameworks.</p>
+
+          <small className="footer-motto">FOUNDED IN INDIA. BUILT FOR THE WORLD.</small>
+
           <div className="footer-socials">
-            <a
-              href="https://www.instagram.com/career.shifts"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://www.instagram.com/career.shifts" target="_blank" rel="noreferrer">
               <img src={getImage("instagram.png")} alt="Instagram" />
             </a>
 
-            <a
-              href="https://x.com/goiyerthecoach"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://x.com/goiyerthecoach" target="_blank" rel="noreferrer">
               <img src={getImage("x.png")} alt="X" />
             </a>
 
-            <a
-              href="https://www.linkedin.com/company/career-shifts-consulting/home/"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://www.linkedin.com/company/career-shifts-consulting/home/" target="_blank" rel="noreferrer">
               <img src={getImage("linkedin.png")} alt="LinkedIn" />
             </a>
 
-            <a
-              href="https://www.youtube.com/@careershifts"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://www.youtube.com/@careershifts" target="_blank" rel="noreferrer">
               <img src={getImage("youtube.png")} alt="YouTube" />
             </a>
           </div>
         </div>
 
+        {/* Practices */}
         <div>
           <b>PRACTICES</b>
-          <a href="#leadership-systems">Collective Leadership</a>
-          <a href="#development">Leadership Development</a>
-          <a href="#coaching">Executive Coaching</a>
-          <a href="#strategy-culture">Strategy & Culture</a>
+          <a href="/#leadership-systems">Collective Leadership</a>
+          <a href="/#development">Leadership Development</a>
+          <a href="/#coaching">Executive Coaching</a>
+          <a href="/#strategy-culture">Strategy &amp; Culture</a>
         </div>
 
+        {/* Firm pages */}
         <div>
           <b>FIRM</b>
           <a href="/#method">How We Work</a>
           <a href="/#practices">Our Practices</a>
-          <a href="/#perspectives">Case Stories</a>
+          <a href="/case-stories">Case Stories</a>
           <a href="/book">Book</a>
           <a href="/podcast">Podcast</a>
+          <a href="/career-transitions">Career Transitions</a>
           <a href="/team">Our Team</a>
           <a href="/launchpad">Launchpad</a>
           <a href="/collaborate">Collaborate</a>
+          <a href="/advisory-board">Advisory Board</a>
         </div>
 
+        {/* Connect */}
         <div>
           <b>CONNECT</b>
-          <a href="tel:+917406588111">+91 74065 88111</a>
-          <a href="mailto:Connect@careershifts.in">Connect@careershifts.in</a>
-          <a
-            href="https://www.linkedin.com/company/career-shifts-consulting/home/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn 🚀
+
+          <a href="tel:+919581088111">+91 95810 88111</a>
+          <a href="mailto:connect@careershifts.in">connect@careershifts.in</a>
+
+          <a href="https://open.spotify.com/show/2C48U60KBCg1jX5qMmiHMQ" target="_blank" rel="noreferrer">
+            Podcast on Spotify
           </a>
-          <a
-            href="https://www.youtube.com/@careershifts"
-            target="_blank"
-            rel="noreferrer"
-          >
-            YouTube 🚀
+
+          <a href="https://podcasts.apple.com/podcast/id1742479009" target="_blank" rel="noreferrer">
+            Podcast on Apple Podcasts
           </a>
-          <button onClick={onContact}>Start a Conversation 🚀</button>
+
+          <a href="https://www.youtube.com/@careershifts" target="_blank" rel="noreferrer">
+            YouTube
+          </a>
+
+          <button onClick={onContact}>Start a conversation</button>
         </div>
       </div>
+
+      {/* Legal links */}
       <div className="footer-bottom">
         <span>© 2026 Career Shifts Consulting. All rights reserved.</span>
+
+        <nav className="footer-legal" aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <span> · </span>
+          <a href="/terms">Terms</a>
+          <span> · </span>
+          <a href="/refund-cancellation">Refunds</a>
+          <span> · </span>
+          <a href="/service-delivery">Service delivery</a>
+          <span> · </span>
+          <a href="/cookies">Cookies</a>
+          <span> · </span>
+          <a href="/disclaimer">Disclaimer</a>
+          <span> · </span>
+          <a href="/contact">Contact</a>
+        </nav>
+
         <span>Leadership · Systems · Organisation</span>
       </div>
     </footer>
+  );
+}
+
+function SiteLayout({ children }) {
+  const handleContact = () => {
+    window.location.href = "/contact";
+  };
+
+  return (
+    <>
+      <Header onContact={handleContact} />
+      {children}
+      <Footer onContact={handleContact} />
+    </>
   );
 }
 
@@ -1512,10 +1296,7 @@ function Title({ eyebrow, children, text }) {
 function Methodology({ onBook }) {
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const timer = window.setInterval(
-      () => setActive((current) => (current + 1) % journey.length),
-      10000,
-    );
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % journey.length), 10000);
     return () => window.clearInterval(timer);
   }, []);
   const glyphs = ["◎", "⌁", "◇", "↗", "∞"];
@@ -1531,16 +1312,14 @@ function Methodology({ onBook }) {
           >
             <b>{item[0]}</b>
             <small>{item[1]}</small>
-            <i>🚀</i>
+            <i></i>
           </button>
         ))}
       </div>
       <div className="method-detail" key={active}>
         <span className="eyebrow">THE CAREER SHIFTS METHOD</span>
         <div className="method-glyph">{glyphs[active]}</div>
-        <h3>
-          {journey[active][0][0] + journey[active][0].slice(1).toLowerCase()}.
-        </h3>
+        <h3>{journey[active][0][0] + journey[active][0].slice(1).toLowerCase()}.</h3>
         <p>{journey[active][2]}</p>
         <div className="method-progress">
           {journey.map((_, i) => (
@@ -1563,8 +1342,7 @@ export default function App() {
     [faq, setFaq] = useState(0);
 
   const [submitted, setSubmitted] = useState(
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).get("submitted") === "true",
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("submitted") === "true",
   );
 
   const faqs = [
@@ -1589,10 +1367,7 @@ export default function App() {
     ],
   ];
 
-  if (
-    typeof window !== "undefined" &&
-    window.location.pathname.replace(/\/+$/, "") === "/launchpad"
-  )
+  if (typeof window !== "undefined" && window.location.pathname.replace(/\/+$/, "") === "/launchpad")
     return <ApplicationPage type="launchpad" />;
 
   return (
@@ -1612,9 +1387,7 @@ export default function App() {
             }}
           />
           <div className="wrap hero-content">
-            <span className="eyebrow light">
-              LEADERSHIP · SYSTEMS · ORGANISATION
-            </span>
+            <span className="eyebrow light">LEADERSHIP · SYSTEMS · ORGANISATION</span>
 
             <h1>
               The challenge is rarely
@@ -1623,26 +1396,20 @@ export default function App() {
             </h1>
 
             <p>
-              We help leaders and organisations see clearly, choose
-              deliberately, and act as one system — turning complexity into
-              meaningful momentum.
+              We help leaders and organisations see clearly, choose deliberately, and act as one system — turning
+              complexity into meaningful momentum.
             </p>
 
             <div className="hero-actions">
-              <button
-                className="button button-red"
-                onClick={() => setModal(true)}
-              >
-                Start a conversation 🚀
+              <button className="button button-red" onClick={() => setModal(true)}>
+                Start a conversation
               </button>
               <a className="button button-outline" href="#method">
                 How we work ↓
               </a>
             </div>
 
-            <div className="hero-caption">
-              CONFIDENTIAL CONVERSATIONS. CLEAR THINKING. MEANINGFUL CHANGE.
-            </div>
+            <div className="hero-caption">CONFIDENTIAL CONVERSATIONS. CLEAR THINKING. MEANINGFUL CHANGE.</div>
           </div>
           <div className="hero-index"></div>
         </section>
@@ -1668,16 +1435,15 @@ export default function App() {
           </div>
           <div className="large-copy">
             <p className="large-copy">
-              Most organisations don't have a strategy problem. They have a
-              leadership system that cannot execute the strategy they have.
+              Most organisations don't have a strategy problem. They have a leadership system that cannot execute the
+              strategy they have.
               <p></p>
-              Career Shifts works in the space between what leaders intend and
-              what the organisation experiences. We bring rigorous diagnosis,
-              deep human understanding and systems thinking to the moments when
-              the next move matters most.
+              Career Shifts works in the space between what leaders intend and what the organisation experiences. We
+              bring rigorous diagnosis, deep human understanding and systems thinking to the moments when the next move
+              matters most.
             </p>
             <a className="button button-red" href="#method">
-              Explore our approach 🚀
+              Explore our approach
             </a>
           </div>
         </section>
@@ -1694,18 +1460,42 @@ export default function App() {
             </div>
             <div className="metric">
               <strong>70%</strong>
-              <span>of transformations fail to achieve intended goals</span>
-              <small>MCKINSEY</small>
+              <span> of transformations fall short of their goals</span>
+              <small> BCG, 2026</small>
+              <a
+                href="https://www.bcg.com/publications/2026/the-power-of-priorities-in-a-transformation"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="metric-source"
+              >
+                View source
+              </a>
             </div>
             <div className="metric">
-              <strong>3.7×</strong>
-              <span>revenue advantage for strong-culture organisations</span>
-              <small>DELOITTE</small>
+              <strong>1.6×</strong>
+              <span>net profit margins reported by organisations with strong culture</span>
+              <small>DELOITTE INDIA CULTURE SENSING REPORT</small>
+              <a
+                href="https://www.deloitte.com/in/en/services/consulting/services/human-capital/india-culture-index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="metric-source"
+              >
+                View source
+              </a>
             </div>
             <div className="metric">
-              <strong>788%</strong>
-              <span>average ROI reported from executive coaching</span>
-              <small>METRIXGLOBAL</small>
+              <strong>529%</strong>
+              <span>ROI in one Fortune 500 executive coaching case study</span>
+              <small>METRIXGLOBAL CASE STUDY</small>
+              <a
+                href="https://www.trueazimuth.biz/executive-briefing-coaching-case-study-html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="metric-source"
+              >
+                View source
+              </a>
             </div>
           </div>
         </section>
@@ -1744,7 +1534,7 @@ export default function App() {
                     <h3>{p[2]}</h3>
                     <p>{p[3]}</p>
                     <a href={p[5]}>
-                      Explore practice <b>🚀</b>
+                      Explore practice <b></b>
                     </a>
                   </div>
                 </article>
@@ -1763,14 +1553,11 @@ export default function App() {
                 arrive <em>neatly labelled.</em>
               </h2>
               <p>
-                We look beneath the presenting issue to understand the patterns,
-                relationships and choices shaping the outcome.
+                We look beneath the presenting issue to understand the patterns, relationships and choices shaping the
+                outcome.
               </p>
-              <button
-                className="button button-outline"
-                onClick={() => setModal(true)}
-              >
-                Talk through your challenge 🚀
+              <button className="button button-outline" onClick={() => setModal(true)}>
+                Talk through your challenge
               </button>
             </div>
             <div className="problem-list">
@@ -1797,28 +1584,17 @@ export default function App() {
               isn't found. It's <em>created.</em>
             </h2>
             <p>
-              Most high performers who come to Career Shifts have already
-              diagnosed the problem. What they need is a more rigorous
-              conversation about whether that diagnosis is correct.
+              Most high performers who come to Career Shifts have already diagnosed the problem. What they need is a
+              more rigorous conversation about whether that diagnosis is correct.
             </p>
             <ul>
-              <li>
-                The high performer who has become invisible in their
-                organisation.
-              </li>
+              <li>The high performer who has become invisible in their organisation.</li>
               <li>The professional at a genuine crossroads.</li>
               <li>The first-time CXO navigating a new level of leadership.</li>
-              <li>
-                The leader returning from a break, rebuilding confidence and
-                momentum.
-              </li>
+              <li>The leader returning from a break, rebuilding confidence and momentum.</li>
             </ul>
-            <button
-              className="button button-red"
-              onClick={() => setModal(true)}
-              type="button"
-            >
-              Book a discovery call 🚀
+            <button className="button button-red" onClick={() => setModal(true)} type="button">
+              Start a conversation
             </button>
           </div>
         </section>
@@ -1866,10 +1642,9 @@ export default function App() {
                 <h3>Why Hogan first.</h3>
               </div>
               <p>
-                The most important things about a leader rarely surface in a
-                conversation. They surface in the data. Hogan tools explore
-                leadership style, potential derailers under pressure, and the
-                values that shape motivation.
+                The most important things about a leader rarely surface in a conversation. They surface in the data.
+                Hogan tools explore leadership style, potential derailers under pressure, and the values that shape
+                motivation.
               </p>
             </div>
           </div>
@@ -1887,9 +1662,8 @@ export default function App() {
             </div>
             <div>
               <p>
-                Most organisations don't have a strategy problem. They have a
-                leadership system that cannot execute the strategy they have.
-                This practice works at that intersection.
+                Most organisations don't have a strategy problem. They have a leadership system that cannot execute the
+                strategy they have. This practice works at that intersection.
               </p>
               <DiscoveryButton onClick={() => setModal(true)} />
             </div>
@@ -1900,22 +1674,10 @@ export default function App() {
                 "Strategy alignment and facilitation",
                 "Offsite design, facilitation and the difficult conversations alignment requires.",
               ],
-              [
-                "Leadership group effectiveness",
-                "Diagnostic, team coaching and structural interventions.",
-              ],
-              [
-                "Complex stakeholder systems",
-                "Systems mapping, facilitation and alignment design.",
-              ],
-              [
-                "Transformation and culture",
-                "Fundamental change in how the organisation operates and leads.",
-              ],
-              [
-                "Futures thinking",
-                "Scenario planning and futures methodology.",
-              ],
+              ["Leadership group effectiveness", "Diagnostic, team coaching and structural interventions."],
+              ["Complex stakeholder systems", "Systems mapping, facilitation and alignment design."],
+              ["Transformation and culture", "Fundamental change in how the organisation operates and leads."],
+              ["Futures thinking", "Scenario planning and futures methodology."],
               ["Ways of working", "Redesigning rituals, structures and norms."],
             ].map((x) => (
               <article key={x[0]}>
@@ -1927,18 +1689,17 @@ export default function App() {
           <div className="signature-method">
             <img
               src={images.signature}
-              alt="Career Shifts facilitation"
+              alt="Participants building models with LEGO® Serious Play® in a leadership workshop"
               loading="lazy"
             />
             <div>
               <span className="eyebrow">SIGNATURE METHOD</span>
               <h3>Make the invisible tangible.</h3>
               <p>
-                LEGO® Serious Play® is a structured methodology for making
-                complex, systemic challenges visible and discussable in ways
-                conversation alone cannot achieve.
+                LEGO® Serious Play® is a structured methodology for making complex, systemic challenges visible and
+                discussable in ways conversation alone cannot achieve.
               </p>
-              <p>Career Shifts holds SeriousWork System Level certification.</p>
+              <p>Gopal Iyer is a SeriousWork-certified System Level LEGO® Serious Play® facilitator.</p>
             </div>
           </div>
         </section>
@@ -1955,26 +1716,10 @@ export default function App() {
             </Title>
             <div className="development-grid">
               {[
-                [
-                  "",
-                  "Design sprint",
-                  "Diagnose the specific challenge and define outcomes.",
-                ],
-                [
-                  "",
-                  "Cohort launch",
-                  "An immersive opening session, with diagnostics where relevant.",
-                ],
-                [
-                  "",
-                  "Application modules",
-                  "Monthly workshops connecting learning to live work.",
-                ],
-                [
-                  "",
-                  "Transfer & measure",
-                  "Measure outcomes and provide 90-day post-programme advisory.",
-                ],
+                ["", "Design sprint", "Diagnose the specific challenge and define outcomes."],
+                ["", "Cohort launch", "An immersive opening session, with diagnostics where relevant."],
+                ["", "Application modules", "Monthly workshops connecting learning to live work."],
+                ["", "Transfer & measure", "Measure outcomes and provide 90-day post-programme advisory."],
               ].map((x) => (
                 <article key={x[0]}>
                   <span>{x[0]}</span>
@@ -1998,9 +1743,8 @@ export default function App() {
             </div>
             <div>
               <p>
-                When the challenge is not a person or a team — it is the system
-                itself. Vision, values, culture, structure and succession: the
-                architecture of how the organisation leads itself.
+                When the challenge is not a person or a team — it is the system itself. Vision, values, culture,
+                structure and succession: the architecture of how the organisation leads itself.
               </p>
               <DiscoveryButton onClick={() => setModal(true)} />
             </div>
@@ -2035,10 +1779,7 @@ export default function App() {
         <section className="testimonial-band">
           <div className="wrap">
             <span className="eyebrow light">THE THINKING BEHIND THE WORK</span>
-            <blockquote>
-              “The problem is almost never ability. It is almost always
-              alignment.”
-            </blockquote>
+            <blockquote>“The problem is almost never ability. It is almost always alignment.”</blockquote>
             <small>GOPAL A. IYER · FOUNDER & PRINCIPAL ADVISOR</small>
           </div>
         </section>
@@ -2057,20 +1798,16 @@ export default function App() {
             <h3>Gopal A. Iyer</h3>
             <small>FOUNDER & PRINCIPAL ADVISOR · BENGALURU</small>
             <p>
-              For 22+ years, Gopal has worked at the intersection of business
-              transformation, leadership agility and career reinvention. Across
-              Goldman Sachs, Target, Deloitte, EY and IIM Ahmedabad, he
-              partnered with senior leaders to align leadership with strategy,
-              drive cultural transformation and navigate complex change.
+              For 22+ years, Gopal has worked at the intersection of business transformation, leadership agility and
+              career reinvention. Across Goldman Sachs, Target, Deloitte, EY and IIM Ahmedabad, he partnered with senior
+              leaders to align leadership with strategy, drive cultural transformation and navigate complex change.
             </p>
             <p>
-              Career Shifts was founded to bridge the gap between potential and
-              execution — helping individuals and businesses break inertia,
-              build momentum and own their future.
+              Career Shifts was founded to bridge the gap between potential and execution — helping individuals and
+              businesses break inertia, build momentum and own their future.
             </p>
             <div className="credentials">
-              ICF PCC · ACTC · EMCC SENIOR PRACTITIONER · HOGAN CERTIFIED · LSP
-              FACILITATOR · PROSCI
+              ICF PCC · ACTC · EMCC SENIOR PRACTITIONER · HOGAN CERTIFIED · LSP FACILITATOR · PROSCI
             </div>
             <a
               className="button button-red"
@@ -2078,7 +1815,7 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
-              Connect on LinkedIn 🚀
+              Connect on LinkedIn
             </a>
           </div>
         </section>
@@ -2116,11 +1853,7 @@ export default function App() {
                   <h3>{person.name}</h3>
                   <p className="person-role">{person.role}</p>
                   <p>{person.bio}</p>
-                  {person.credentials && (
-                    <small className="person-credentials">
-                      {person.credentials}
-                    </small>
-                  )}
+                  {person.credentials && <small className="person-credentials">{person.credentials}</small>}
                   {person.extra && <small>{person.extra}</small>}
                 </article>
               ))}
@@ -2198,28 +1931,22 @@ export default function App() {
             <div>
               <span className="eyebrow light">CAREER SHIFTS PODCAST</span>
               <h2>
-                The stories you don't hear in boardrooms.{" "}
-                <em>But the ones that shape them.</em>
+                The stories you don't hear in boardrooms. <em>But the ones that shape them.</em>
               </h2>
               <p>
-                Conversations with leaders, misfits, change-makers and everyday
-                professionals who chose to rewrite their careers — and
-                sometimes, their lives.
+                Conversations with leaders, misfits, change-makers and everyday professionals who chose to rewrite their
+                careers — and sometimes, their lives.
               </p>
               <a
                 className="button button-red"
-                href="https://www.youtube.com/"
+                href="https://www.youtube.com/@careershifts"
                 target="_blank"
                 rel="noreferrer"
               >
-                Watch episodes 🚀
+                Watch episodes
               </a>
             </div>
-            <img
-              src={images.podcast}
-              alt="Career Shifts Podcast"
-              loading="lazy"
-            />
+            <img src={images.podcast} alt="Career Shifts Podcast" loading="lazy" />
           </div>
         </section>
 
@@ -2229,10 +1956,7 @@ export default function App() {
             <h2>
               Gopal Iyer on <em>TEDx.</em>
             </h2>
-            <p>
-              A perspective on leadership, change and the choices that shape our
-              next chapter.
-            </p>
+            <p>A perspective on leadership, change and the choices that shape our next chapter.</p>
 
             <a
               className="button button-red"
@@ -2240,28 +1964,20 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
-              Watch the TEDx talk 🚀
+              Watch the TEDx talk
             </a>
           </div>
-          <a
-            className="video-card"
-            href="https://www.youtube.com/watch?v=iqOHW2iINh0"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <img
-              src="https://img.youtube.com/vi/iqOHW2iINh0/hqdefault.jpg"
-              alt="Watch Gopal Iyer's TEDx talk"
-            />
+          <a className="video-card" href="https://www.youtube.com/watch?v=iqOHW2iINh0" target="_blank" rel="noreferrer">
+            <img src="https://img.youtube.com/vi/iqOHW2iINh0/hqdefault.jpg" alt="Watch Gopal Iyer's TEDx talk" />
             <span>▶</span>
           </a>
         </section>
 
-        <section className="section-pad perspective-section" id="perspectives">
+        <section className="section-pad perspective-section" id="case-stories">
           <div className="wrap">
             <Title
-              eyebrow="PERSPECTIVES"
-              text="Writing, conversations and ideas on leadership, systems, culture and career reinvention."
+              eyebrow="COMING SOON"
+              text="New writing and perspectives on leadership, systems, culture and career reinvention."
             >
               The intellectual capital
               <br />
@@ -2272,28 +1988,19 @@ export default function App() {
                 <img src={images.corridor} alt="" loading="lazy" />
                 <small>SYSTEMS · 2 MIN READ</small>
                 <h3>The Corridor Knows the Truth</h3>
-                <p>
-                  Meetings are where people talk. Corridors are where people
-                  tell the truth.
-                </p>
+                <p>Meetings are where people talk. Corridors are where people tell the truth.</p>
               </article>
               <article>
                 <img src={images.future2} alt="" loading="lazy" />
                 <small>LEADERSHIP · PERSPECTIVE</small>
                 <h3>When alignment stops at the meeting room</h3>
-                <p>
-                  Agreement is not the same as alignment. The distinction
-                  changes everything.
-                </p>
+                <p>Agreement is not the same as alignment. The distinction changes everything.</p>
               </article>
               <article>
                 <img src={images.future3} alt="" loading="lazy" />
                 <small>CAREERS · REINVENTION</small>
                 <h3>The career problem is an identity question</h3>
-                <p>
-                  High performers often diagnose feeling stuck as a skills gap.
-                  It may be something deeper.
-                </p>
+                <p>High performers often diagnose feeling stuck as a skills gap. It may be something deeper.</p>
               </article>
             </div>
           </div>
@@ -2328,20 +2035,13 @@ export default function App() {
               is always <em>confidential.</em>
             </h2>
             <p>
-              60 minutes for organisations. 30 minutes for individuals. No
-              proposal on the table — just a genuine conversation about your
-              situation.
+              60 minutes for organisations. 30 minutes for individuals. No proposal on the table — just a genuine
+              conversation about your situation.
             </p>
-            <button
-              className="button button-red"
-              onClick={() => setModal(true)}
-            >
-              Start a conversation 🚀
+            <button className="button button-red" onClick={() => setModal(true)}>
+              Start a conversation
             </button>
-            <small>
-              Every enquiry is reviewed personally. We aim to respond within 2
-              business days.
-            </small>
+            <small>Every enquiry is reviewed personally. We aim to respond within 2 business days.</small>
           </div>
         </section>
       </main>
@@ -2355,17 +2055,8 @@ export default function App() {
             if (e.target === e.currentTarget) setModal(false);
           }}
         >
-          <div
-            className="contact-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="contact-title"
-          >
-            <button
-              className="modal-close"
-              onClick={() => setModal(false)}
-              aria-label="Close"
-            >
+          <div className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+            <button className="modal-close" onClick={() => setModal(false)} aria-label="Close">
               ×
             </button>
             <span className="eyebrow light">START A CONVERSATION</span>
@@ -2399,37 +2090,17 @@ export default function App() {
 
 function BookPage() {
   const movements = [
-    [
-      "",
-      "The Inner Shift",
-      "Understand the beliefs, identity and assumptions shaping your choices.",
-    ],
-    [
-      "",
-      "The Courage to Choose",
-      "Move from familiar success to deliberate choices about what matters next.",
-    ],
-    [
-      "",
-      "The Work of Reinvention",
-      "Translate insight into experiments, action and a new direction.",
-    ],
-    [
-      "",
-      "The People Around You",
-      "Recognise the relationships and systems that influence a transition.",
-    ],
-    [
-      "",
-      "A Different Measure of Success",
-      "Build a definition of success that is meaningful and sustainable.",
-    ],
+    ["", "The Inner Shift", "Understand the beliefs, identity and assumptions shaping your choices."],
+    ["", "The Courage to Choose", "Move from familiar success to deliberate choices about what matters next."],
+    ["", "The Work of Reinvention", "Translate insight into experiments, action and a new direction."],
+    ["", "The People Around You", "Recognise the relationships and systems that influence a transition."],
+    ["", "A Different Measure of Success", "Build a definition of success that is meaningful and sustainable."],
   ];
   return (
     <div className="inner-page">
       <Header
         onContact={() => {
-          window.location.href = "/#contact";
+          window.location.href = "/#schedule";
         }}
       />
       <main>
@@ -2443,17 +2114,12 @@ function BookPage() {
                 <em>of Success.</em>
               </h1>
               <p>
-                Success is not only what you achieve. It is also what you
-                become, what you choose and what gives the achievement meaning.
+                Success is not only what you achieve. It is also what you become, what you choose and what gives the
+                achievement meaning.
               </p>
               <div className="hero-actions">
-                <a
-                  className="button button-red"
-                  href="https://amzn.in/d/01vCfqbW"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Buy the book on Amazon 🚀
+                <a className="button button-red" href="https://amzn.in/d/01vCfqbW" target="_blank" rel="noreferrer">
+                  Buy the book on Amazon
                 </a>
                 <a className="button button-outline" href="#chapter-one">
                   Request Chapter 1
@@ -2478,10 +2144,7 @@ function BookPage() {
         {/*<section className="section-pad wrap book-intro"><span className="eyebrow">BEYOND THE CHECKLIST</span><h2>What if success has<br /><em>another half?</em></h2><p>In <strong>The Other Half of Success</strong>, Gopal A. Iyer invites readers to look beyond conventional markers of achievement and consider the inner shifts, choices and relationships that make success whole.</p></section> */}
         <section className="section-pad book-movements">
           <div className="wrap">
-            <Title
-              eyebrow="FIVE MOVEMENTS"
-              text="A journey of reflection, choice and purposeful action."
-            >
+            <Title eyebrow="FIVE MOVEMENTS" text="A journey of reflection, choice and purposeful action.">
               The journey through
               <br />
               <em>the book.</em>
@@ -2505,10 +2168,7 @@ function BookPage() {
               <br />
               <em>Chapter 1.</em>
             </h2>
-            <p>
-              Share your details and we’ll send you the opening chapter by
-              email.
-            </p>
+            <p>Share your details and we’ll send you the opening chapter by email.</p>
           </div>
           <form
             className="chapter-form"
@@ -2534,52 +2194,33 @@ function BookPage() {
               }
             }}
           >
-
-            <input
-              type="hidden"
-              name="subject"
-              value="Request for Chapter 1 — The Other Half of Success"
-            />
-            <input
-              type="hidden"
-              name="request"
-              value="Chapter 1 email request"
-            />
+            <input type="hidden" name="subject" value="Request for Chapter 1 — The Other Half of Success" />
+            <input type="hidden" name="request" value="Chapter 1 email request" />
             <label>
               Your name
               <input name="name" required placeholder="Your name" />
             </label>
             <label>
               Email address
-              <input
-                name="email"
-                type="email"
-                required
-                placeholder="you@example.com"
-              />
+              <input name="email" type="email" required placeholder="you@example.com" />
             </label>
             <label className="consent">
-              <input
-                type="checkbox"
-                name="chapterConsent"
-                value="yes"
-                required
-              />{" "}
-              Please email me Chapter 1 of The Other Half of Success.
+              <input type="checkbox" name="chapterConsent" value="yes" required /> Please email me Chapter 1 of The
+              Other Half of Success.
             </label>
             <label className="consent">
-              <input type="checkbox" name="updatesConsent" value="yes" /> I’d
-              also like occasional updates from Career Shifts.
+              <input type="checkbox" name="updatesConsent" value="yes" /> I’d also like occasional updates from Career
+              Shifts.
             </label>
             <button className="button button-red" type="submit">
-              Email me Chapter 1 🚀
+              Email me Chapter 1
             </button>
           </form>
         </section>
       </main>
       <Footer
         onContact={() => {
-          window.location.href = "/#contact";
+          window.location.href = "/contact";
         }}
       />
     </div>
@@ -2591,7 +2232,7 @@ function PodcastPage() {
     <div className="inner-page">
       <Header
         onContact={() => {
-          window.location.href = "/#contact";
+          window.location.href = "/contact";
         }}
       />
       <main>
@@ -2605,9 +2246,8 @@ function PodcastPage() {
                 <em>move thinking.</em>
               </h1>
               <p>
-                60+ episodes hosted by Gopal A. Iyer, exploring leadership,
-                careers, identity, change and the moments that shape the way we
-                work and live.
+                60+ episodes hosted by Gopal A. Iyer, exploring leadership, careers, identity, change and the moments
+                that shape the way we work and live.
               </p>
               <a
                 className="button button-red"
@@ -2615,7 +2255,7 @@ function PodcastPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Watch on YouTube 🚀
+                Watch on YouTube
               </a>
             </div>
             <div className="podcast-art">
@@ -2632,18 +2272,15 @@ function PodcastPage() {
           </div>
         </section>
         <section className="section-pad wrap podcast-details">
-          <span className="eyebrow">
-            60+ EPISODES · HOSTED BY GOPAL A. IYER
-          </span>
+          <span className="eyebrow">60+ EPISODES · HOSTED BY GOPAL A. IYER</span>
           <h2>
             Listen for a different
             <br />
             <em>point of view.</em>
           </h2>
           <p>
-            Thoughtful conversations with leaders, practitioners and people who
-            have navigated meaningful shifts. Explore the full episode library
-            on our YouTube channel.
+            Thoughtful conversations with leaders, practitioners and people who have navigated meaningful shifts.
+            Explore the full episode library on our YouTube channel.
           </p>
           <a
             className="button button-red"
@@ -2651,7 +2288,7 @@ function PodcastPage() {
             target="_blank"
             rel="noreferrer"
           >
-            Explore all episodes 🚀
+            Explore all episodes
           </a>
         </section>
         <section className="book-podcast-promo">
@@ -2664,21 +2301,21 @@ function PodcastPage() {
               <p>Continue the conversation with Gopal A. Iyer’s book.</p>
             </div>
             <a className="button button-red" href="/book">
-              Discover the book 🚀
+              Discover the book
             </a>
           </div>
         </section>
       </main>
       <Footer
         onContact={() => {
-          window.location.href = "/#contact";
+          window.location.href = "/contact";
         }}
       />
     </div>
   );
 }
 
-function TeamPage() {
+function OldTeamPage() {
   const renderPerson = (person) => (
     <article className="person-card" key={person.name}>
       <div className="person-photo">
@@ -2701,9 +2338,7 @@ function TeamPage() {
       <h3>{person.name}</h3>
       <p>{person.role}</p>
       {person.bio && <p>{person.bio}</p>}
-      {person.credentials && (
-        <small className="person-credentials">{person.credentials}</small>
-      )}
+      {person.credentials && <small className="person-credentials">{person.credentials}</small>}
       {person.extra && <small>{person.extra}</small>}
     </article>
   );
@@ -2711,7 +2346,7 @@ function TeamPage() {
     <div className="inner-page">
       <Header
         onContact={() => {
-          window.location.href = "/#contact";
+          window.location.href = "/contact";
         }}
       />
       <main>
@@ -2724,33 +2359,23 @@ function TeamPage() {
               <em>the work matter.</em>
             </h1>
             <p>
-              A focused core team, trusted collaborators and independent
-              advisors — brought together around the needs of each engagement.
+              A focused core team, trusted collaborators and independent advisors — brought together around the needs of
+              each engagement.
             </p>
           </div>
         </section>
         <section className="section-pad wrap">
-          <Title
-            eyebrow="CORE TEAM"
-            text="The people who lead and deliver the Career Shifts practice."
-          >
+          <Title eyebrow="CORE TEAM" text="The people who lead and deliver the Career Shifts practice.">
             The core team.
           </Title>
-          <div className="people-grid core-team-grid">
-            {people.map(renderPerson)}
-          </div>
+          <div className="people-grid core-team-grid">{people.map(renderPerson)}</div>
         </section>
         <section className="section-pad team-soft">
           <div className="wrap">
-            <Title
-              eyebrow="COLLABORATORS"
-              text="Specialists who bring additional depth to client work."
-            >
+            <Title eyebrow="COLLABORATORS" text="Specialists who bring additional depth to client work.">
               A trusted circle.
             </Title>
-            <div className="people-grid collaborator-grid">
-              {collaborators.map(renderPerson)}
-            </div>
+            <div className="people-grid collaborator-grid">{collaborators.map(renderPerson)}</div>
           </div>
         </section>
         <section className="section-pad wrap">
@@ -2762,9 +2387,7 @@ function TeamPage() {
             <br />
             <em>the perspective.</em>
           </Title>
-          <div className="people-grid board-grid">
-            {board.map(renderPerson)}
-          </div>
+          <div className="people-grid board-grid">{board.map(renderPerson)}</div>
         </section>
         <section className="contact-cta">
           <div className="wrap">
@@ -2774,32 +2397,246 @@ function TeamPage() {
               <br />
               you’re <em>working through.</em>
             </h2>
-            <a className="button button-red" href="/#contact">
-              Start a conversation 🚀
+            <a className="button button-red" href="/contact">
+              Start a conversation
             </a>
           </div>
         </section>
       </main>
       <Footer
         onContact={() => {
-          window.location.href = "/#contact";
+          window.location.href = "/contact";
         }}
       />
     </div>
   );
 }
 
+const PAGE_METADATA = {
+  "/": {
+    title: "Career Shifts | Executive Coaching, Career Transitions and Leadership Advisory",
+    description:
+      "Online executive coaching, career transition coaching and leadership development for leaders and organisations worldwide. Book a confidential conversation.",
+  },
+  "/team": {
+    title: "Our Team | Career Shifts Consulting",
+    description: "The core team, collaborators and Advisory Board behind Career Shifts.",
+  },
+  "/podcast": {
+    title: "Career Shifts Podcast | Conversations that move thinking",
+    description: "60+ conversations on leadership, careers, identity and change, hosted by Gopal A. Iyer.",
+  },
+  "/book": {
+    title: "The Other Half of Success | Gopal A. Iyer",
+    description: "A book on the inner side of career success. Read Chapter 1 free.",
+  },
+  "/launchpad": {
+    title: "Launchpad | Career Shifts Consulting",
+    description: "Apply to the Career Shifts Launchpad programme.",
+  },
+  "/collaborate": {
+    title: "Collaborate with Career Shifts",
+    description: "Join the Career Shifts collaborator network.",
+  },
+};
+
 function AppRouter() {
-  const path =
-    typeof window !== "undefined"
-      ? window.location.pathname.replace(/\/+$/, "") || "/"
-      : "/";
-  if (path === "/collaborate") return <ApplicationPage type="collaborate" />;
-  if (path === "/launchpad") return <ApplicationPage type="launchpad" />;
-  if (path === "/book") return <BookPage />;
-  if (path === "/podcast") return <PodcastPage />;
-  if (path === "/team") return <TeamPage />;
-  return <App />;
+  const path = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
+
+  useEffect(() => {
+    const metadata = PAGE_METADATA[path] || PAGE_METADATA["/"];
+
+    document.title = metadata.title;
+
+    const setMeta = (selector, attribute, value, createTag) => {
+      let element = document.head.querySelector(selector);
+
+      if (!element) {
+        element = document.createElement("meta");
+        Object.entries(createTag).forEach(([key, val]) => element.setAttribute(key, val));
+        document.head.appendChild(element);
+      }
+
+      element.setAttribute(attribute, value);
+    };
+
+    setMeta('meta[name="description"]', "content", metadata.description, {
+      name: "description",
+    });
+
+    setMeta('meta[property="og:site_name"]', "content", "Career Shifts Consulting", { property: "og:site_name" });
+
+    setMeta('meta[property="og:title"]', "content", metadata.title, {
+      property: "og:title",
+    });
+
+    setMeta('meta[property="og:description"]', "content", metadata.description, { property: "og:description" });
+
+    setMeta('meta[property="og:type"]', "content", "website", {
+      property: "og:type",
+    });
+
+    setMeta('meta[property="og:image"]', "content", "https://www.careershifts.in/og-image.jpg", {
+      property: "og:image",
+    });
+
+    setMeta('meta[name="twitter:card"]', "content", "summary_large_image", {
+      name: "twitter:card",
+    });
+
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+
+    canonical.setAttribute("href", `https://www.careershifts.in${path === "/" ? "/" : path}`);
+  }, [path]);
+
+  // Application pages
+  if (path === "/collaborate") {
+    return <ApplicationPage type="collaborate" />;
+  }
+
+  if (path === "/launchpad") {
+    return <ApplicationPage type="launchpad" />;
+  }
+
+  // Main website pages
+  if (path === "/") {
+    return <App />;
+  }
+
+  if (path === "/book") {
+    return (
+      <SiteLayout>
+        <BookLandingPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/podcast") {
+    return (
+      <SiteLayout>
+        <PodcastLandingPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/team") {
+    return (
+      <SiteLayout>
+        <TeamPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/career-transitions") {
+    return (
+      <SiteLayout>
+        <CareerTransitionsPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/case-stories") {
+    return (
+      <SiteLayout>
+        <CaseStoriesPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/advisory-board") {
+    return (
+      <SiteLayout>
+        <AdvisoryBoardPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/schedule") {
+    return (
+      <SiteLayout>
+        <SchedulePage />
+      </SiteLayout>
+    );
+  }
+
+  // Contact pages
+  if (path === "/contact") {
+    return (
+      <SiteLayout>
+        <ContactPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/thank-you") {
+    return (
+      <SiteLayout>
+        <ThankYouPage />
+      </SiteLayout>
+    );
+  }
+
+  // Legal pages
+  if (path === "/privacy") {
+    return (
+      <SiteLayout>
+        <PrivacyPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/terms") {
+    return (
+      <SiteLayout>
+        <TermsPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/refund-cancellation") {
+    return (
+      <SiteLayout>
+        <RefundCancellationPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/service-delivery") {
+    return (
+      <SiteLayout>
+        <ServiceDeliveryPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/cookies") {
+    return (
+      <SiteLayout>
+        <CookiesPage />
+      </SiteLayout>
+    );
+  }
+
+  if (path === "/disclaimer") {
+    return (
+      <SiteLayout>
+        <DisclaimerPage />
+      </SiteLayout>
+    );
+  }
+
+  // Any unknown URL
+  return (
+    <SiteLayout>
+      <NotFoundPage />
+    </SiteLayout>
+  );
 }
 
 const rootElement = document.getElementById("root");

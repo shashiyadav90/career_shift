@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
 :root {
   --navy: #001447;
   --navy2: #061d52;
@@ -5448,4 +5451,19 @@ header nav a:hover {
     width: 145px;
     height: 50px;
   }
+}
+
+
+.metric-source {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.8;
+}
+
+.metric-source:hover {
+  opacity: 1;
 }
