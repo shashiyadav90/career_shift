@@ -920,9 +920,11 @@ function ApplicationPage({ type }) {
                 </div>
 
                 <label className="application-consent">
-                  <input type="checkbox" name="confidentialityConfirmation" value="yes" required /> I confirm that my
-                  answers are my own and that I will treat all client information with complete confidentiality.{" "}
-                  <b>*</b>
+                  <input type="checkbox" name="confidentialityConfirmation" value="yes" required />
+                  <span>
+                    I confirm that my answers are my own and that I will treat all client information with complete confidentiality.
+                    <b className="required-star">*</b>
+                  </span>
                 </label>
               </>
             ) : (
@@ -1067,23 +1069,28 @@ function ApplicationPage({ type }) {
                 </div>
 
                 <label className="application-consent">
-                  <input type="checkbox" name="answersConfirmation" value="yes" required /> I confirm that my answers
-                  are my own and that the links I have shared can be opened. <b>*</b>
+                  <input type="checkbox" name="answersConfirmation" value="yes" required />
+                  <span>
+                    I confirm that my answers are my own and that the links I have shared can be opened.
+                    <b className="required-star">*</b>
+                  </span>
                 </label>
               </>
             )}
 
+
             <label className="application-consent">
-              <input type="checkbox" name="consent" value="yes" required />{" "}
+              <input type="checkbox" name="consent" value="yes" required />
               <span>
                 I have read the{" "}
                 <a href="/privacy" target="_blank" rel="noopener noreferrer">
                   Privacy Notice
                 </a>{" "}
                 and agree that Career Shifts may use these details to respond to me.
-                <b>*</b>
+                <b className="required-star">*</b>
               </span>
             </label>
+
 
             <div className="application-submit-row">
               <button className="button button-red application-submit" type="submit" disabled={isSubmitting}>

@@ -5467,3 +5467,14 @@ header nav a:hover {
 .metric-source:hover {
   opacity: 1;
 }
+
+.application-consent .required-star {
+  color: #df245c !important;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.application-consent { display: flex; align-items: flex-start; gap: 12px; }
+.application-consent input[type="checkbox"] { flex-shrink: 0; margin-top: 5px; }
+.application-consent span { flex: 1; }
+.application-consent .required-star { color: #df245c !important; }
