@@ -5478,3 +5478,43 @@ header nav a:hover {
 .application-consent input[type="checkbox"] { flex-shrink: 0; margin-top: 5px; }
 .application-consent span { flex: 1; }
 .application-consent .required-star { color: #df245c !important; }
+
+.footer-platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.footer-platform-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.footer-platform-link img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-platform-link:hover {
+  color: #df245c;
+}
+
+.platform-arrow {
+  color: #df245c;
+}
+
+.footer-socials img[alt="YouTube"],
+.footer-platform-link img[alt="YouTube"] {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}

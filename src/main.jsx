@@ -1234,17 +1234,27 @@ function Footer({ onContact }) {
           <a href="tel:+919581088111">+91 95810 88111</a>
           <a href="mailto:connect@careershifts.in">connect@careershifts.in</a>
 
-          <a href="https://open.spotify.com/show/2C48U60KBCg1jX5qMmiHMQ" target="_blank" rel="noreferrer">
-            Podcast on Spotify
-          </a>
+          
+<div className="footer-platforms">
+  <a href="https://open.spotify.com/show/2C48U60KBCg1jX5qMmiHMQ" target="_blank" rel="noreferrer" className="footer-platform-link">
+    <img src={getImage("spotify.png")} alt="Spotify" />
+    <span>Podcast on Spotify</span>
+    <span className="platform-arrow">↗</span>
+  </a>
 
-          <a href="https://podcasts.apple.com/podcast/id1742479009" target="_blank" rel="noreferrer">
-            Podcast on Apple Podcasts
-          </a>
+  <a href="https://podcasts.apple.com/podcast/id1742479009" target="_blank" rel="noreferrer" className="footer-platform-link">
+    <img src={getImage("podcast.png")} alt="Apple Podcasts" />
+    <span>Podcast on Apple Podcasts</span>
+    <span className="platform-arrow">↗</span>
+  </a>
 
-          <a href="https://www.youtube.com/@careershifts" target="_blank" rel="noreferrer">
-            YouTube
-          </a>
+  <a href="https://www.youtube.com/@careershifts" target="_blank" rel="noreferrer" className="footer-platform-link">
+    <img src={getImage("youtube.png")} alt="YouTube" />
+    <span>YouTube</span>
+    <span className="platform-arrow">↗</span>
+  </a>
+</div>
+
 
           <button onClick={onContact}>Start a conversation</button>
         </div>
